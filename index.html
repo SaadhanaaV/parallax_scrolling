@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elden Ring - Become Elden Lord</title>
+    
+    <!-- Premium Dark Fantasy Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Core Reset & Design Tokens --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #050505;
+            --card-bg: rgba(8, 8, 8, 0.9);
+            --transition-smooth: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            
+            /* Thematic Color & Glow Variables */
+            --theme-gold: #f5d061;
+            --theme-gold-glow: rgba(245, 208, 97, 0.6);
+            --whitish-gold-glow: rgba(255, 244, 214, 0.75);
+            
+            --theme-amber: #e69535;
+            --theme-amber-glow: rgba(230, 149, 53, 0.55);
+            
+            --theme-blue: #5ce1e6;
+            --theme-blue-glow: rgba(92, 225, 230, 0.6);
+            
+            --theme-grey: #cbd5e1;
+            --theme-grey-glow: rgba(203, 213, 225, 0.4);
+            
+            --theme-crimson: #ff4d4d;
+            --theme-crimson-glow: rgba(255, 77, 77, 0.65);
+        }
+
+        html, body {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: #cbd5e1;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .viewport-wrapper {
+            width: 100%;
+            position: relative;
+        }
+
+        /* --- HERO HEADER SECTION: Absolute 100% Original Size Clarity --- */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(245, 208, 97, 0.15);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/background.jpg');
+            background-size: auto; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            will-change: transform;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(5,5,5,0) 40%, rgba(5,5,5,0.75) 100__);
+            z-index: 2;
+        }
+
+        /* Shifted upwards slightly to keep the underlying gold background symbol visible */
+        .hero-title-group {
+            position: relative;
+            z-index: 3;
+            padding: 0 20px;
+            padding-bottom: 15vh; 
+            pointer-events: none;
+            will-change: transform;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Luminous Pure White Text Style with Intense Multilayer Glow */
+        .hero-text-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #ffffff; /* Clean pure white */
+            text-shadow: 
+                0 0 15px #ffffff, 
+                0 0 35px var(--theme-gold), 
+                0 0 50px var(--whitish-gold-glow),
+                0 0 80px rgba(245, 208, 97, 0.45);
+            line-height: 1.1;
+            margin-bottom: 10px;
+            animation: slowFloatingMotion 4s ease-in-out infinite alternate;
+        }
+
+        .hero-text-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.9rem, 2.2vw, 1.5rem);
+            letter-spacing: 0.52em;
+            text-transform: uppercase;
+            color: #ffffff; /* Clean pure white */
+            text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes slowFloatingMotion {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-8px); }
+        }
+
+        /* --- STABLE GRID LORE SECTIONS: Content Splitting --- */
+        .lore-section {
+            position: relative;
+            width: 100%;
+            min-height: 110vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8% 7%;
+            gap: 80px;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+        }
+
+        .section-parallax-bg {
+            position: absolute;
+            top: -10%;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-size: auto; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0.18;
+            mix-blend-mode: luminosity;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform;
+            transition: var(--transition-smooth);
+        }
+
+        /* 4.jpg Maximized Background Exception */
+        .section-parallax-bg.maximize-bg {
+            background-size: cover; 
+            opacity: 0.25;
+        }
+
+        /* Alternating Direction Matrix */
+        .lore-section.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+        .lore-section.reverse .lore-text-wrapper { order: 2; }
+        .lore-section.reverse .lore-visual-frame { order: 1; }
+
+        /* --- THE ACTIVE SELECTION BLOCKS --- */
+        .lore-text-wrapper {
+            position: relative;
+            z-index: 5;
+            padding: 50px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .lore-text-wrapper h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 3.2vw, 2.8rem);
+            color: #ffffff;
+            margin-bottom: 25px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .lore-text-wrapper p {
+            font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+            line-height: 1.9;
+            color: #cbd5e1;
+            transition: var(--transition-smooth);
+        }
+
+        /* --- CHROMATIC BACKGROUND CARD THEMING MAPS --- */
+        .sec-gold h2 { color: #d4af37; text-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+        .sec-gold:hover, .sec-gold.selected { border-color: var(--theme-gold); box-shadow: 0 0 40px var(--theme-gold-glow); }
+        .sec-gold:hover h2, .sec-gold.selected h2 { color: var(--theme-gold); text-shadow: 0 0 25px var(--theme-gold-glow); }
+
+        .sec-amber h2 { color: #c4731a; text-shadow: 0 0 15px rgba(196, 115, 26, 0.3); }
+        .sec-amber:hover, .sec-amber.selected { border-color: var(--theme-amber); box-shadow: 0 0 40px var(--theme-amber-glow); }
+        .sec-amber:hover h2, .sec-amber.selected h2 { color: var(--theme-amber); text-shadow: 0 0 25px var(--theme-amber-glow); }
+
+        .sec-blue h2 { color: #3baec2; text-shadow: 0 0 15px rgba(59, 174, 194, 0.3); }
+        .sec-blue:hover, .sec-blue.selected { border-color: var(--theme-blue); box-shadow: 0 0 40px var(--theme-blue-glow); }
+        .sec-blue:hover h2, .sec-blue.selected h2 { color: var(--theme-blue); text-shadow: 0 0 25px var(--theme-blue-glow); }
+
+        .sec-grey h2 { color: #94a3b8; text-shadow: 0 0 15px rgba(148, 163, 184, 0.3); }
+        .sec-grey:hover, .sec-grey.selected { border-color: var(--theme-grey); box-shadow: 0 0 40px var(--theme-grey-glow); }
+        .sec-grey:hover h2, .sec-grey.selected h2 { color: #ffffff; text-shadow: 0 0 25px var(--theme-grey-glow); }
+
+        .sec-crimson h2 { color: #cc3333; text-shadow: 0 0 15px rgba(204, 51, 51, 0.3); }
+        .sec-crimson:hover, .sec-crimson.selected { border-color: var(--theme-crimson); box-shadow: 0 0 40px var(--theme-crimson-glow); }
+        .sec-crimson:hover h2, .sec-crimson.selected h2 { color: var(--theme-crimson); text-shadow: 0 0 25px var(--theme-crimson-glow); }
+
+        .lore-section:has(.lore-text-wrapper:hover) .section-parallax-bg,
+        .lore-section:has(.lore-text-wrapper.selected) .section-parallax-bg {
+            opacity: 0.45;
+            mix-blend-mode: normal;
+        }
+
+        /* --- IMAGE FRAME MATRIX --- */
+        .lore-visual-frame {
+            position: relative;
+            width: 100%;
+            height: 680px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .image-container-box {
+            position: relative;
+            width: 85%;
+            height: 90%;
+            overflow: hidden;
+            border-radius: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+            transition: var(--transition-smooth);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #020202;
+        }
+
+        .lore-section:has(.sec-gold:hover) .image-container-box, .lore-section:has(.sec-gold.selected) .image-container-box { border-color: var(--theme-gold); box-shadow: 0 0 40px var(--theme-gold-glow); }
+        .lore-section:has(.sec-amber:hover) .image-container-box, .lore-section:has(.sec-amber.selected) .image-container-box { border-color: var(--theme-amber); box-shadow: 0 0 40px var(--theme-amber-glow); }
+        .lore-section:has(.sec-blue:hover) .image-container-box, .lore-section:has(.sec-blue.selected) .image-container-box { border-color: var(--theme-blue); box-shadow: 0 0 40px var(--theme-blue-glow); }
+        .lore-section:has(.sec-grey:hover) .image-container-box, .lore-section:has(.sec-grey.selected) .image-container-box { border-color: var(--theme-grey); box-shadow: 0 0 40px var(--theme-grey-glow); }
+        .lore-section:has(.sec-crimson:hover) .image-container-box, .lore-section:has(.sec-crimson.selected) .image-container-box { border-color: var(--theme-crimson); box-shadow: 0 0 40px var(--theme-crimson-glow); }
+
+        .showcase-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: scale-down; 
+            will-change: transform;
+        }
+
+        /* --- GRAND FINALE ENDING BLOCK: Unscaled background.jpg with precise typography --- */
+        .finale-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            border-top: 2px solid rgba(245, 208, 97, 0.15);
+        }
+
+        .finale-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/background.jpg'); 
+            background-size: auto; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            will-change: transform;
+            z-index: 1;
+        }
+
+        .finale-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.2) 50%, rgba(2,2,2,0.95) 100__);
+            z-index: 2;
+        }
+
+        /* Shifted upwards slightly to keep final background symbol visible */
+        .finale-content-group {
+            position: relative;
+            z-index: 3;
+            padding: 0 20px;
+            padding-bottom: 12vh; 
+            will-change: transform;
+        }
+
+        /* Luminous Pure White Text style for Final Headline Section */
+        .finale-heading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: #ffffff; /* Clean pure white */
+            text-shadow: 
+                0 0 20px #ffffff, 
+                0 0 35px var(--theme-gold), 
+                0 0 55px var(--whitish-gold-glow),
+                0 0 80px rgba(245, 208, 97, 0.5);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .finale-subheading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            color: #ffffff; /* Clean pure white */
+            text-shadow: 0 2px 15px rgba(0,0,0,0.9), 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        footer {
+            background-color: #020202;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 4;
+        }
+
+        footer p {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            color: var(--gold-dim);
+        }
+
+        @media (max-width: 1024px) {
+            .lore-section, .lore-section.reverse {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 80px 24px;
+                min-height: auto;
+            }
+            .lore-section.reverse .lore-text-wrapper { order: 1; }
+            .lore-section.reverse .lore-visual-frame { order: 2; }
+            .lore-visual-frame { height: 500px; }
+            .image-container-box { width: 100%; height: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="viewport-wrapper">
+
+        <!-- LANDING: Luminous Pure White text shifted upwards over raw background.jpg -->
+        <header class="hero-container">
+            <div class="hero-background" id="heroBg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-title-group" id="heroText">
+                <h1 class="hero-text-title">ELDEN RING</h1>
+                <p class="hero-text-subtitle">the shattered order</p>
+            </div>
+        </header>
+
+        <!-- LORE SEGMENT 1: Malenia (images/1.png Background) -->
+        <section class="lore-section">
+            <div class="section-parallax-bg" style="background-image: url('images/1.png');" data-speed="-0.15"></div>
+            <div class="lore-text-wrapper sec-gold" onclick="toggleSelection(this)">
+                <h2>The Unalloyed Gold</h2>
+                <p>Malenia, Blade of Miquella, stands as one of the most formidable demigods within the Lands Between. Possessed by the rot, her scarlet blossom brings devastating destruction to any who dare challenge her unyielding blade. Select this chronicle to feel the warmth of the golden light.</p>
+            </div>
+            <div class="lore-visual-frame">
+                <div class="image-container-box">
+                    <img src="images/1c.jpg" alt="Blade of Miquella" class="showcase-img" data-speed="0.06">
+                </div>
+            </div>
+        </section>
+
+        <!-- LORE SEGMENT 2: Leyndell (images/2.png Background) -->
+        <section class="lore-section reverse">
+            <div class="section-parallax-bg" style="background-image: url('images/2.png');" data-speed="-0.12"></div>
+            <div class="lore-text-wrapper sec-amber" onclick="toggleSelection(this)">
+                <h2>The Golden Order</h2>
+                <p>Leyndell, the Royal Capital, basks eternally in the resplendent golden rays cast by the Erdtree. Its sprawling, intricate architecture and white-stone spires stand proudly as a testament to the supreme era before the tragic shattering took hold.</p>
+            </div>
+            <div class="lore-visual-frame">
+                <div class="image-container-box">
+                    <img src="images/2c.jpg" alt="Melina" class="showcase-img" data-speed="0.04">
+                </div>
+            </div>
+        </section>
+
+        <!-- LORE SEGMENT 3: Raya Lucaria (images/3.png Background) -->
+        <section class="lore-section">
+            <div class="section-parallax-bg" style="background-image: url('images/3.png');" data-speed="-0.15"></div>
+            <div class="lore-text-wrapper sec-blue" onclick="toggleSelection(this)">
+                <h2>Glintstone Sorcery</h2>
+                <p>Rising high above the misty swamplands of Liurnia of the Lakes, the Academy of Raya Lucaria stands shrouded in ancient mystery. Under the gaze of the Full Moon, its scholars study cosmic sorceries, weaving starlight into devastating spells.</p>
+            </div>
+            <div class="lore-visual-frame">
+                <div class="image-container-box">
+                    <img src="images/3c.jpg" alt="Ranni the Witch" class="showcase-img" data-speed="0.08">
+                </div>
+            </div>
+        </section>
+
+        <!-- LORE SEGMENT 4: Farum Azula (4.jpg Maximized Background & 4c.jpg 100% Raw Original Size) -->
+        <section class="lore-section reverse">
+            <div class="section-parallax-bg maximize-bg" style="background-image: url('images/4.jpg');" data-speed="-0.1"></div>
+            <div class="lore-text-wrapper sec-grey" onclick="toggleSelection(this)">
+                <h2>The Fractured Sky</h2>
+                <p>Suspended in time, the ancient floating ruins of Crumbling Farum Azula are buffeted continuously by violent, churning vortexes. Lightning tears through the grey skies as shattered structures drift slowly across the timeless abyss.</p>
+            </div>
+            <div class="lore-visual-frame">
+                <div class="image-container-box">
+                    <img src="images/4c.jpg" alt="Radagon of the Golden Order" class="showcase-img" data-speed="0.05">
+                </div>
+            </div>
+        </section>
+
+        <!-- LORE SEGMENT 5: Shadow Realm (images/5.png Background) -->
+        <section class="lore-section">
+            <div class="section-parallax-bg" style="background-image: url('images/5.png');" data-speed="-0.18"></div>
+            <div class="lore-text-wrapper sec-crimson" onclick="toggleSelection(this)">
+                <h2>The Realm of Shadow</h2>
+                <p>The Scadutree burns with a dark, blazing fury, casting its crimson shadow across a forgotten land. Here, Messmer the Impaler conducts a terrifying crusade, purging any who threaten the foundational order of the Erdtree's grace.</p>
+            </div>
+            <div class="lore-visual-frame">
+                <div class="image-container-box">
+                    <img src="images/5c.jpg" alt="Messmer the Impaler" class="showcase-img" data-speed="0.07">
+                </div>
+            </div>
+        </section>
+
+        <!-- GRAND FINALE SECTION: Luminous Pure White final headings over background.jpg -->
+        <section class="finale-section">
+            <div class="finale-background" id="finaleBg"></div>
+            <div class="finale-overlay"></div>
+            <div class="finale-content-group" id="finaleText">
+                <h1 class="finale-heading">become the elden lord</h1>
+                <p class="finale-subheading">may grace guide thee tarnished</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Bandai Namco Entertainment Inc. / FromSoftware, Inc.</p>
+        </footer>
+
+    </div>
+
+    <!-- --- Advanced Parallax Engine & Selection Handler --- -->
+    <script>
+        const heroBg = document.getElementById('heroBg');
+        const heroText = document.getElementById('heroText');
+        const finaleBg = document.getElementById('finaleBg');
+        const finaleText = document.getElementById('finaleText');
+        const parallaxBgs = document.querySelectorAll('.section-parallax-bg');
+        const showcaseImgs = document.querySelectorAll('.showcase-img');
+
+        // Handles Card Selection Toggle with Core Chromatic Glow
+        function toggleSelection(element) {
+            const isActive = element.classList.contains('selected');
+            
+            document.querySelectorAll('.lore-text-wrapper').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            if (!isActive) {
+                element.classList.add('selected');
+            }
+        }
+
+        // Performance Optimized Parallax Engine
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const windowHeight = window.innerHeight;
+            
+            // 1. Landing View Translation Calculations
+            if (scrollY <= windowHeight) {
+                heroBg.style.transform = `translateY(${scrollY * 0.35}px)`;
+                heroText.style.transform = `translateY(${scrollY * 0.18}px)`;
+                heroText.style.opacity = `${1 - (scrollY / (windowHeight * 0.85))}`;
+            }
+
+            // 2. Content Sections Depth Translation
+            parallaxBgs.forEach(bg => {
+                const rect = bg.parentElement.getBoundingClientRect();
+                if (rect.top < windowHeight && rect.bottom > 0) {
+                    const speed = parseFloat(bg.getAttribute('data-speed'));
+                    bg.style.transform = `translateY(${rect.top * speed}px)`;
+                }
+            });
+
+            showcaseImgs.forEach(img => {
+                const rect = img.closest('.lore-section').getBoundingClientRect();
+                if (rect.top < windowHeight && rect.bottom > 0) {
+                    const speed = parseFloat(img.getAttribute('data-speed'));
+                    img.style.transform = `translateY(${rect.top * speed}px)`;
+                }
+            });
+
+            // 3. Finale Grand Section Parallax Calculations
+            const finaleSection = document.querySelector('.finale-section');
+            const finaleRect = finaleSection.getBoundingClientRect();
+            if (finaleRect.top < windowHeight) {
+                const relativeScroll = windowHeight - finaleRect.top;
+                finaleBg.style.transform = `translateY(${-relativeScroll * 0.12}px)`;
+                finaleText.style.transform = `translateY(${-relativeScroll * 0.04}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
